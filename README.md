@@ -28,3 +28,12 @@ pytest -q                      # 32 passed
 - **STU-204**: CI ב-GitHub Actions, תבנית PR ו-Definition of Done
 
 הפרטים בקובץ התרגיל.
+
+
+## Working Agreement & Definition of Done (DoD)
+- לא עובדים ישירות על `main` — כל כרטיס ממומש בענף נפרד (`feature/<KEY>-short-name`).
+- כל שינוי נכנס דרך Pull Request עם תבנית מסודרת וקישור לכרטיס ב-Jira.
+- לפני מיזוג ל-`main`:
+  - כל קריטריוני הקבלה מכוסים בבדיקות `pytest`.
+  - ה-CI ב-GitHub Actions ירוק.
+  - בוצע Code Review של בת הזוג (כולל לפחות הערה מהותית ותיקון) ואישור (`Approve`).

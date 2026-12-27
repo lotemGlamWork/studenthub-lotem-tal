@@ -26,6 +26,13 @@ class CourseService:
             return None 
         return self.db[dept]
 
+    def get_course_by_id(self, course_id):
+        for dept, courses in self.db.items():
+            for course in courses:
+                if course["id"] == course_id:
+                    return {**course, "department": dept}
+        return None
+        
     def get_formatted_prereqs(self, course):
         prereq_names = []
         if course["prereqs"]:

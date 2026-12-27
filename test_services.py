@@ -53,3 +53,23 @@ def test_get_formatted_prereqs_empty(service):
 
     # ASSERT
     assert prereqs_str == "None"
+
+def test_get_course_by_id_success(service):
+    course = service.get_course_by_id("101")
+
+    assert course is not None
+    assert course["id"] == "101"
+    assert course["name"] == "Intro"
+    assert course["department"] == "cs"
+
+def test_get_course_by_id_different_department(service):
+    course = service.get_course_by_id("901")
+
+    assert course is not None
+    assert course["name"] == "Calculus"
+    assert course["department"] == "math"
+
+def test_get_course_by_id_not_found(service):
+    course = service.get_course_by_id("999")
+
+    assert course is None

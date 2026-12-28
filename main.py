@@ -3,6 +3,7 @@
 #   הקבוע BASE_PRICE נמחק. כל קורס מגיע עם "price" משלו מ-data.py.
 from data import COURSES_DB
 from services import CourseService
+from shopping_service import ShoppingService
 from student import Student          # מייבאים את המחלקה, לא את המודול
 from strategies import (
     IPricingStrategy,
@@ -41,6 +42,7 @@ def select_student(students: dict) -> Student:
 def main():
     # 1. שלב ההרכבה (Composition) - כאן יוצרים את כל האובייקטים
     service = CourseService(db=COURSES_DB)
+    shopping_service = ShoppingService(service)
     exporters = {"html": HtmlExporter(), "csv": CsvExporter()}
     students = {
         "1": Student("1", "Dana", "cs"),
@@ -52,12 +54,35 @@ def main():
     # 2. שלב הריצה (Execution)
     print("Welcome to the Course Search Engine")
     while True:
-        dept = input("Enter department (cs/math) or 'q' to quit: ").strip().lower()
-
+        dept = input("Enter department (cs/math), 'cart' to view cart or 'q' to quit: ").strip().lower()
         if dept == "q":
             print("Goodbye!")
             break
+        if dept == "cart":
+            print("--- Shopping Cart ---")
+            cart = shopping_service.get_cart()
 
+            if not cart:
+                print("Cart is empty.")
+
+            for course in cart:
+                strategy = choose_pricing_strategy(
+                    student, course["department"]
+                )
+
+                final_price = service.calculate_price(
+                    strategy, course["price"]
+                )
+
+                print(f"ID: {course['id']}, Name: {course['name']}, "
+                      f"Price: {final_price:.2f}")
+
+            total = shopping_service.calculate_total(
+                lambda dept: choose_pricing_strategy(student, dept)
+            )
+
+            print(f"Total: {total:.2f}")
+            continue
         courses = service.find_courses_by_dept(dept)
 
         if courses is None:
@@ -80,7 +105,18 @@ def main():
                   f"Prereqs: {prereq_str}, Price: {final_price:.2f}")
 
         print("-" * (len(dept) + 18) + "\n")
+        course_id = input(
+            "Add a course to cart? (id, Enter to skip): "
+        ).strip()
 
+        if course_id:
+            try:
+                if shopping_service.add_to_cart(course_id):
+                    print("Course added to cart.")
+                else:
+                    print("Course already in cart.")
+            except ValueError as error:
+                print(f"Error: {error}")
         # ייצוא - Template Method
         fmt = input("Export report? (html/csv, Enter to skip): ").strip().lower()
         exporter = exporters.get(fmt)

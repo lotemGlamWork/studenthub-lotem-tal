@@ -23,9 +23,14 @@ pytest -q                      # 32 passed
 | `main.py` | ממשק שורת פקודה |
 | `test_*.py` | בדיקות PyTest |
 
+## תהליך העבודה
+- **ענפים ו-PR**: כל משימה מפותחת בענף נפרד הכולל את מפתח הכרטיס ב-Jira (`feature/SCRUM-6-shopping-cart`). גם הודעות ה-Commit כוללות את מפתח הכרטיס ונכתבות בפורמט Conventional Commits. המיזוג ל-`main` מתבצע דרך Pull Request.
+- **תבנית PR**: כל PR נפתח לפי `.github/pull_request_template.md` — קישור לכרטיס ב-Jira, תיאור מה בוצע, תיעוד הפרומפט והשינויים בעקבות Review, וצ'קליסט של Definition of Done.
+- **CI אוטומטי**: GitHub Actions (`.github/workflows/ci.yml`) מריץ `pytest` בכל `push` ובכל `pull_request` ללא הגבלת ענפים, עם Python 3.11 והתקנת `requirements.txt`. מיזוג מתבצע רק כשה-CI ירוק.
+- **Definition of Done**: הקוד עבר Review של בן/בת הזוג, הפרומפט ותהליך העבודה מתועדים ב-PR, וכל קריטריון קבלה מכוסה בבדיקה כש-`pytest` ירוק.
+
 ## מה נשאר בספרינט
 - **STU-203**: עגלת קניות (`ShoppingService`)
-- **STU-204**: CI ב-GitHub Actions, תבנית PR ו-Definition of Done
 
 הפרטים בקובץ התרגיל.
 

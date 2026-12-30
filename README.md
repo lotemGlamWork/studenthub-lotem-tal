@@ -24,9 +24,9 @@ pytest -q                      # 32 passed
 | `test_*.py` | בדיקות PyTest |
 
 ## תהליך העבודה
-- **ענפים ו-PR**: כל משימה מפותחת בענף נפרד (`feature/STU-XXX-...`) ומתמזגת ל-`main` דרך Pull Request.
+- **ענפים ו-PR**: כל משימה מפותחת בענף נפרד הכולל את מפתח הכרטיס ב-Jira (`feature/SCRUM-6-shopping-cart`). גם הודעות ה-Commit כוללות את מפתח הכרטיס ונכתבות בפורמט Conventional Commits. המיזוג ל-`main` מתבצע דרך Pull Request.
 - **תבנית PR**: כל PR נפתח לפי `.github/pull_request_template.md` — קישור לכרטיס ב-Jira, תיאור מה בוצע, תיעוד הפרומפט והשינויים בעקבות Review, וצ'קליסט של Definition of Done.
-- **CI אוטומטי**: ב-GitHub Actions (`.github/workflows/ci.yml`) מורץ `pytest` בכל `push` ו-`pull_request` לענף `main`, עם Python 3.11 והתקנת `requirements.txt`. מיזוג מתבצע רק כש-ה-CI ירוק.
+- **CI אוטומטי**: GitHub Actions (`.github/workflows/ci.yml`) מריץ `pytest` בכל `push` ובכל `pull_request` ללא הגבלת ענפים, עם Python 3.11 והתקנת `requirements.txt`. מיזוג מתבצע רק כשה-CI ירוק.
 - **Definition of Done**: הקוד עבר Review של בן/בת הזוג, הפרומפט ותהליך העבודה מתועדים ב-PR, וכל קריטריון קבלה מכוסה בבדיקה כש-`pytest` ירוק.
 
 ## מה נשאר בספרינט
